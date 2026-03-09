@@ -1,0 +1,35 @@
+# Maven / Java
+target/
+*.log
+*.tmp
+*.out
+*.class
+*.iml
+.idea/
+.project
+.settings/
+.classpath
+
+# Node / React
+node_modules/
+dist/
+build/
+.cache/
+.npm/
+.yarn/
+*.tsbuildinfo
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Docker / env
+.env
+.env.*
+!.env.example
+docker-compose.override.yml
+
+# VSCode / Editor
+.vscode/
+*.swp
+
