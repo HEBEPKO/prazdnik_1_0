@@ -20,7 +20,7 @@ public class EventController {
     }
 
     @GetMapping("/{id}")
-    public EventDto get(@PathVariable Long id) {
+    public EventDto get(@PathVariable("id") Long id) {
         return eventService.getPublicEventDto(id);
     }
 }

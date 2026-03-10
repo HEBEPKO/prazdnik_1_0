@@ -1,12 +1,12 @@
-version: '3.8'
+# version: '3.8'
 
 services:
   db:
     image: postgres:14
     environment:
       POSTGRES_DB: eventdb
-      POSTGRES_USER: eventuser
-      POSTGRES_PASSWORD: eventpass
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: neverko
     volumes:
       - pgdata:/var/lib/postgresql/data
     ports:
@@ -24,11 +24,11 @@ services:
         condition: service_healthy
     environment:
       SPRING_DATASOURCE_URL: jdbc:postgresql://db:5432/eventdb
-      SPRING_DATASOURCE_USERNAME: eventuser
-      SPRING_DATASOURCE_PASSWORD: eventpass
-      TELEGRAM_BOT_TOKEN: ${TELEGRAM_BOT_TOKEN}
-      TELEGRAM_CHAT_ID: ${TELEGRAM_CHAT_ID}
-      JWT_SECRET: ${JWT_SECRET}
+      SPRING_DATASOURCE_USERNAME: postgres
+      SPRING_DATASOURCE_PASSWORD: neverko
+      TELEGRAM_BOT_TOKEN: your-telegram-bot-token
+      TELEGRAM_CHAT_ID: "-5012372630"
+      JWT_SECRET: change-me-minimum-32-characters-long
       CORS_ALLOWED_ORIGIN: http://localhost
       SPRING_PROFILES_ACTIVE: prod
     ports:

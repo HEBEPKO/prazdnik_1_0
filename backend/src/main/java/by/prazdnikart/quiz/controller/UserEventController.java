@@ -8,6 +8,7 @@ import by.prazdnikart.quiz.service.EventService;
 import by.prazdnikart.quiz.service.RegistrationService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.core.Authentication;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -26,20 +27,23 @@ public class UserEventController {
     }
 
     @PostMapping("/api/events/{id}/register")
-    public RegistrationDto register(@PathVariable Long id, Authentication auth) {
+    @Transactional(readOnly = true)
+    public RegistrationDto register(@PathVariable("id") Long id, Authentication auth) {
         User user = getCurrentUser(auth);
         Event event = eventService.getEventOrThrow(id);
         return registrationService.register(user, event);
     }
 
     @PostMapping("/api/events/{id}/cancel")
-    public RegistrationDto cancel(@PathVariable Long id, Authentication auth) {
+    @Transactional(readOnly = true)
+    public RegistrationDto cancel(@PathVariable("id") Long id, Authentication auth) {
         User user = getCurrentUser(auth);
         Event event = eventService.getEventOrThrow(id);
         return registrationService.cancel(user, event);
     }
 
     @GetMapping("/api/user/registrations")
+    @Transactional(readOnly = true)
     public List<RegistrationDto> myRegistrations(Authentication auth) {
         User user = getCurrentUser(auth);
         return registrationService.getUserRegistrations(user);

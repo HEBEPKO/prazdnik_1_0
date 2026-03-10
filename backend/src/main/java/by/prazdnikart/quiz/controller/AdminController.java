@@ -12,6 +12,7 @@ import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.MediaType;
 import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 
@@ -33,7 +34,7 @@ public class AdminController {
     }
 
     @GetMapping("/events/{id}")
-    public EventDto getEvent(@PathVariable Long id) {
+    public EventDto getEvent(@PathVariable("id") Long id) {
         return eventService.toDto(eventService.getEventOrThrow(id));
     }
 
@@ -45,7 +46,7 @@ public class AdminController {
     }
 
     @PutMapping(value = "/events/{id}", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
-    public EventDto updateEvent(@PathVariable Long id,
+    public EventDto updateEvent(@PathVariable("id") Long id,
                                 @Valid @RequestPart("data") EventCreateUpdateRequest req,
                                 @RequestPart(value = "image", required = false) MultipartFile image) {
         String imageUrl = fileStorageService.saveImage(image);
@@ -53,7 +54,7 @@ public class AdminController {
     }
 
     @DeleteMapping("/events/{id}")
-    public void deleteEvent(@PathVariable Long id) {
+    public void deleteEvent(@PathVariable("id") Long id) {
         Event event = eventService.getEventOrThrow(id);
         long activeCount = registrationService.countActiveRegistrations(event);
         if (activeCount > 0) {
@@ -63,7 +64,8 @@ public class AdminController {
     }
 
     @GetMapping("/events/{id}/registrations")
-    public List<RegistrationDto> eventRegistrations(@PathVariable Long id) {
+    @Transactional(readOnly = true)
+    public List<RegistrationDto> eventRegistrations(@PathVariable("id") Long id) {
         Event event = eventService.getEventOrThrow(id);
         return registrationService.getRegistrationsForEvent(event);
     }
