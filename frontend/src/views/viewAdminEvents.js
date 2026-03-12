@@ -99,7 +99,7 @@ export async function renderAdminEvents(main) {
 
     if (unsubscribe) unsubscribe();
     unsubscribe = subscribeRegistrations((reg) => {
-      showToast(`Новая регистрация: ${reg.userPhone} на "${reg.eventTitle}"`);
+      showToast(`Новая регистрация: ${reg.participantName} на "${reg.eventTitle}"`);
     });
   } catch (e) {
     main.innerHTML = `<p style="color:red">${e.message}</p>`;

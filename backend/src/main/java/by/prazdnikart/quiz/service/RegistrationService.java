@@ -1,9 +1,9 @@
 package by.prazdnikart.quiz.service;
 
-import by.prazdnikart.quiz.dto.RegistrationDto;
+import by.prazdnikart.quiz.service.dto.RegisterEventRequest;
+import by.prazdnikart.quiz.service.dto.RegistrationDto;
 import by.prazdnikart.quiz.entity.Event;
 import by.prazdnikart.quiz.entity.Registration;
-import by.prazdnikart.quiz.entity.User;
 import by.prazdnikart.quiz.exception.BadRequestException;
 import by.prazdnikart.quiz.exception.ConflictException;
 import by.prazdnikart.quiz.repository.EventRepository;
@@ -14,11 +14,9 @@ import org.springframework.dao.OptimisticLockingFailureException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import java.time.Duration;
-import java.time.Instant;
-import java.time.LocalDateTime;
 import java.time.ZoneId;
 import java.util.List;
+import java.util.UUID;
 
 @Service
 @RequiredArgsConstructor
@@ -31,29 +29,35 @@ public class RegistrationService {
     private final WebSocketNotificationService webSocketNotificationService;
 
     @Transactional
-    public RegistrationDto register(User user, Event event) {
-        if (event.getDateTime().isBefore(LocalDateTime.now())) {
+    public RegistrationDto register(Event event, RegisterEventRequest request) {
+        if (event.getDateTime().isBefore(java.time.LocalDateTime.now())) {
             throw new BadRequestException("Нельзя записаться на прошедшее событие");
         }
 
-        registrationRepository.findByUserAndEvent(user, event).ifPresent(r -> {
+        registrationRepository.findByPhoneNumberAndEvent(request.getPhone(), event).ifPresent(r -> {
             if ("ACTIVE".equals(r.getStatus())) {
-                throw new ConflictException("Вы уже зарегистрированы на это событие");
+                throw new ConflictException("Этот номер уже зарегистрирован на это событие");
             }
         });
 
+        int seatsNeeded = request.getTeamSize();
         for (int attempt = 0; attempt < 3; attempt++) {
             try {
-                if (event.getAvailableSeats() <= 0) {
-                    throw new ConflictException("Свободных мест больше нет");
+                if (event.getAvailableSeats() < seatsNeeded) {
+                    throw new ConflictException("Недостаточно свободных мест");
                 }
 
-                event.setAvailableSeats(event.getAvailableSeats() - 1);
+                event.setAvailableSeats(event.getAvailableSeats() - seatsNeeded);
                 eventRepository.saveAndFlush(event);
+
+                String ticketId = UUID.randomUUID().toString();
 
                 Registration reg = Registration.builder()
                         .event(event)
-                        .user(user)
+                        .participantName(request.getName())
+                        .phoneNumber(request.getPhone())
+                        .teamSize(request.getTeamSize())
+                        .ticketId(ticketId)
                         .status("ACTIVE")
                         .build();
                 Registration saved = registrationRepository.save(reg);
@@ -70,48 +74,20 @@ public class RegistrationService {
         throw new ConflictException("Не удалось забронировать место, попробуйте ещё раз");
     }
 
-    @Transactional
-    public RegistrationDto cancel(User user, Event event) {
-        Registration reg = registrationRepository.findByUserAndEvent(user, event)
-                .orElseThrow(() -> new BadRequestException("Вы не зарегистрированы на это событие"));
-
-        if (!"ACTIVE".equals(reg.getStatus())) {
-            throw new BadRequestException("Регистрация уже отменена");
-        }
-
-        if (!canCancel(event)) {
-            throw new BadRequestException("Нельзя отменить запись менее чем за 24 часа до события");
-        }
-
-        reg.setStatus("CANCELLED");
-
-        int newAvailable = Math.min(event.getAvailableSeats() + 1, event.getTotalSeats());
-        event.setAvailableSeats(newAvailable);
-        eventRepository.save(event);
-
-        return toDto(reg);
-    }
-
-    public List<RegistrationDto> getUserRegistrations(User user) {
-        return registrationRepository.findByUserAndStatus(user, "ACTIVE").stream()
-                .map(this::toDto)
-                .toList();
-    }
-
     public List<RegistrationDto> getRegistrationsForEvent(Event event) {
         return registrationRepository.findByEvent(event).stream()
                 .map(this::toDto)
                 .toList();
     }
 
-    public long countActiveRegistrations(Event event) {
-        return registrationRepository.countByEventAndStatus(event, "ACTIVE");
+    public List<RegistrationDto> getRegistrationsByPhone(String phone) {
+        return registrationRepository.findByPhoneNumberAndStatus(phone, "ACTIVE").stream()
+                .map(this::toDto)
+                .toList();
     }
 
-    private boolean canCancel(Event event) {
-        Instant eventInstant = event.getDateTime().atZone(ZoneId.systemDefault()).toInstant();
-        Duration diff = Duration.between(Instant.now(), eventInstant);
-        return diff.toHours() >= 24;
+    public long countActiveRegistrations(Event event) {
+        return registrationRepository.countByEventAndStatus(event, "ACTIVE");
     }
 
     private void sendNotifications(Registration reg) {
@@ -132,11 +108,13 @@ public class RegistrationService {
                 .id(r.getId())
                 .eventId(r.getEvent().getId())
                 .eventTitle(r.getEvent().getTitle())
+                .eventDateTime(r.getEvent().getDateTime())
                 .registrationTime(r.getRegistrationTime())
                 .status(r.getStatus())
-                .userPhone(r.getUser().getPhoneNumber())
-                .userName(r.getUser().getName())
+                .participantName(r.getParticipantName())
+                .phoneNumber(r.getPhoneNumber())
+                .teamSize(r.getTeamSize())
+                .ticketId(r.getTicketId())
                 .build();
     }
 }
-

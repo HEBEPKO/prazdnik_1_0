@@ -1,6 +1,5 @@
-import { getEvent, registerForEvent } from '../services/events.js';
-import { authState } from '../state/auth.js';
-import { openAuthModal } from '../ui/authModal.js';
+import { getEvent } from '../services/events.js';
+import { openRegisterModal } from '../ui/registerModal.js';
 
 export async function renderEventDetail(main, id) {
   main.innerHTML = '<p>Загрузка...</p>';
@@ -39,29 +38,12 @@ export async function renderEventDetail(main, id) {
     seats.textContent = `Свободных мест: ${ev.availableSeats}`;
     container.appendChild(seats);
 
-    const err = document.createElement('p');
-    err.style.color = 'red';
-    err.style.display = 'none';
-    container.appendChild(err);
-
     const btn = document.createElement('button');
     btn.className = 'event-button';
     btn.textContent = ev.availableSeats <= 0 ? 'Мест нет' : 'Записаться';
     btn.disabled = ev.availableSeats <= 0;
-    btn.addEventListener('click', async () => {
-      err.style.display = 'none';
-      if (!authState.token) {
-        openAuthModal({ main });
-        return;
-      }
-      try {
-        await registerForEvent(id, authState.token);
-        btn.textContent = 'Записаны';
-        btn.disabled = true;
-      } catch (e) {
-        err.textContent = e.message;
-        err.style.display = 'block';
-      }
+    btn.addEventListener('click', () => {
+      openRegisterModal(ev, () => renderEventDetail(main, id));
     });
     container.appendChild(btn);
 
@@ -71,4 +53,3 @@ export async function renderEventDetail(main, id) {
     main.innerHTML = `<p style="color:red">${e.message}</p>`;
   }
 }
-

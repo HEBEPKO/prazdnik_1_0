@@ -1,6 +1,6 @@
 import { renderHome } from './viewHome.js';
 import { renderEventDetail } from './viewEventDetail.js';
-import { renderProfile } from './viewProfile.js';
+import { renderMyRegistrations } from './viewMyRegistrations.js';
 import { renderAdminLogin } from './viewAdminLogin.js';
 import { renderAdminEvents } from './viewAdminEvents.js';
 import { renderAdminEventForm } from './viewAdminEventForm.js';
@@ -38,8 +38,8 @@ function route(hash) {
     return;
   }
 
-  if (path === '/profile') {
-    renderProfile(main);
+  if (path === '/my') {
+    renderMyRegistrations(main);
     return;
   }
 

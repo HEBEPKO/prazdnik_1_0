@@ -1,6 +1,5 @@
-import { getEvents, registerForEvent } from '../services/events.js';
-import { authState } from '../state/auth.js';
-import { openAuthModal } from '../ui/authModal.js';
+import { getEvents } from '../services/events.js';
+import { openRegisterModal } from '../ui/registerModal.js';
 
 export async function renderHome(main) {
   main.innerHTML = '<p>Загрузка...</p>';
@@ -10,11 +9,6 @@ export async function renderHome(main) {
     const title = document.createElement('h1');
     title.textContent = 'Предстоящие квизы';
     container.appendChild(title);
-
-    const errorEl = document.createElement('p');
-    errorEl.style.color = 'red';
-    errorEl.style.display = 'none';
-    container.appendChild(errorEl);
 
     const grid = document.createElement('div');
     grid.className = 'event-grid';
@@ -61,21 +55,9 @@ export async function renderHome(main) {
       btn.className = 'event-button';
       btn.textContent = ev.availableSeats <= 0 ? 'Мест нет' : 'Записаться';
       btn.disabled = ev.availableSeats <= 0;
-      btn.addEventListener('click', async (e) => {
+      btn.addEventListener('click', (e) => {
         e.preventDefault();
-        errorEl.style.display = 'none';
-        if (!authState.token) {
-          openAuthModal({ main });
-          return;
-        }
-        try {
-          await registerForEvent(ev.id, authState.token);
-          btn.textContent = 'Записаны';
-          btn.disabled = true;
-        } catch (err) {
-          errorEl.textContent = err.message;
-          errorEl.style.display = 'block';
-        }
+        openRegisterModal(ev, () => renderHome(main));
       });
       footer.appendChild(btn);
 
@@ -90,4 +72,3 @@ export async function renderHome(main) {
     main.innerHTML = `<p style="color:red">${e.message}</p>`;
   }
 }
-

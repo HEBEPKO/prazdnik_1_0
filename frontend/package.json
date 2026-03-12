@@ -8,6 +8,7 @@
     "preview": "vite preview --host 0.0.0.0 --port 4173"
   },
   "dependencies": {
+    "qrcode": "^1.5.4",
     "sockjs-client": "^1.6.1",
     "stompjs": "^2.3.3"
   },

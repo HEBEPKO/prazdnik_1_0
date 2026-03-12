@@ -1,6 +1,6 @@
 package by.prazdnikart.quiz.controller;
 
-import by.prazdnikart.quiz.dto.EventDto;
+import by.prazdnikart.quiz.service.dto.EventDto;
 import by.prazdnikart.quiz.service.EventService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.*;

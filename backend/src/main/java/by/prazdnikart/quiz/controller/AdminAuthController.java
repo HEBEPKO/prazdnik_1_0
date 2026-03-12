@@ -1,7 +1,7 @@
 package by.prazdnikart.quiz.controller;
 
-import by.prazdnikart.quiz.dto.AdminAuthResponse;
-import by.prazdnikart.quiz.dto.AdminLoginRequest;
+import by.prazdnikart.quiz.service.dto.AdminAuthResponse;
+import by.prazdnikart.quiz.service.dto.AdminLoginRequest;
 import by.prazdnikart.quiz.entity.Admin;
 import by.prazdnikart.quiz.exception.BadRequestException;
 import by.prazdnikart.quiz.repository.AdminRepository;

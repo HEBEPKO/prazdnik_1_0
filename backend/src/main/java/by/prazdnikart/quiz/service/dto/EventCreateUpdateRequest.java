@@ -1,4 +1,4 @@
-package by.prazdnikart.quiz.dto;
+package by.prazdnikart.quiz.service.dto;
 
 import jakarta.validation.constraints.*;
 import lombok.Data;

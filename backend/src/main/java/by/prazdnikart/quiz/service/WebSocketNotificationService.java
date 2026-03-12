@@ -1,6 +1,6 @@
 package by.prazdnikart.quiz.service;
 
-import by.prazdnikart.quiz.dto.RegistrationDto;
+import by.prazdnikart.quiz.service.dto.RegistrationDto;
 import by.prazdnikart.quiz.entity.Registration;
 import lombok.RequiredArgsConstructor;
 import org.springframework.messaging.simp.SimpMessagingTemplate;
@@ -17,12 +17,14 @@ public class WebSocketNotificationService {
                 .id(registration.getId())
                 .eventId(registration.getEvent().getId())
                 .eventTitle(registration.getEvent().getTitle())
+                .eventDateTime(registration.getEvent().getDateTime())
                 .registrationTime(registration.getRegistrationTime())
                 .status(registration.getStatus())
-                .userPhone(registration.getUser().getPhoneNumber())
-                .userName(registration.getUser().getName())
+                .participantName(registration.getParticipantName())
+                .phoneNumber(registration.getPhoneNumber())
+                .teamSize(registration.getTeamSize())
+                .ticketId(registration.getTicketId())
                 .build();
         messagingTemplate.convertAndSend("/topic/registrations", dto);
     }
 }
-
