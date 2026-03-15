@@ -29,13 +29,13 @@ export async function renderAdminRegistrations(main, id) {
 
     const thead = document.createElement('thead');
     thead.innerHTML =
-      '<tr><th>ID</th><th>Телефон</th><th>Имя</th><th>Дата регистрации</th><th>Статус</th></tr>';
+      '<tr><th>ID</th><th>Имя</th><th>Телефон</th><th>Команда</th><th>Билет</th><th>Дата регистрации</th><th>Статус</th></tr>';
     table.appendChild(thead);
 
     const tbody = document.createElement('tbody');
     regs.forEach((r) => {
       const tr = document.createElement('tr');
-      tr.innerHTML = `<td>${r.id}</td><td>${r.userPhone}</td><td>${r.userName || ''}</td><td>${new Date(
+      tr.innerHTML = `<td>${r.id}</td><td>${r.participantName || ''}</td><td>${r.phoneNumber}</td><td>${r.teamSize || 1}</td><td><code>${r.ticketId || ''}</code></td><td>${new Date(
         r.registrationTime
       ).toLocaleString('ru-RU')}</td><td>${r.status}</td>`;
       tbody.appendChild(tr);
@@ -50,7 +50,7 @@ export async function renderAdminRegistrations(main, id) {
     if (unsubscribeRegs) unsubscribeRegs();
     unsubscribeRegs = subscribeRegistrations((reg) => {
       if (Number(reg.eventId) === eventId) {
-        showToast(`Новая регистрация: ${reg.userPhone}`);
+        showToast(`Новая регистрация: ${reg.participantName} (${reg.phoneNumber})`);
         renderAdminRegistrations(main, id);
       }
     });

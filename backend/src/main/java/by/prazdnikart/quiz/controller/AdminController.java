@@ -1,8 +1,8 @@
 package by.prazdnikart.quiz.controller;
 
-import by.prazdnikart.quiz.dto.EventCreateUpdateRequest;
-import by.prazdnikart.quiz.dto.EventDto;
-import by.prazdnikart.quiz.dto.RegistrationDto;
+import by.prazdnikart.quiz.service.dto.EventCreateUpdateRequest;
+import by.prazdnikart.quiz.service.dto.EventDto;
+import by.prazdnikart.quiz.service.dto.RegistrationDto;
 import by.prazdnikart.quiz.entity.Event;
 import by.prazdnikart.quiz.exception.ConflictException;
 import by.prazdnikart.quiz.service.EventService;
@@ -17,6 +17,7 @@ import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 
 import java.util.List;
+import java.util.Map;
 
 @RestController
 @RequestMapping("/api/admin")
@@ -54,13 +55,14 @@ public class AdminController {
     }
 
     @DeleteMapping("/events/{id}")
-    public void deleteEvent(@PathVariable("id") Long id) {
+    public Map<String, String> deleteEvent(@PathVariable("id") Long id) {
         Event event = eventService.getEventOrThrow(id);
         long activeCount = registrationService.countActiveRegistrations(event);
         if (activeCount > 0) {
             throw new ConflictException("Нельзя удалить событие: есть активные регистрации");
         }
         eventService.softDelete(id);
+        return Map.of("status", "delite");
     }
 
     @GetMapping("/events/{id}/registrations")

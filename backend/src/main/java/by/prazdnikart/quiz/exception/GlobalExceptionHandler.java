@@ -1,6 +1,6 @@
 package by.prazdnikart.quiz.exception;
 
-import by.prazdnikart.quiz.dto.ApiErrorResponse;
+import by.prazdnikart.quiz.service.dto.ApiErrorResponse;
 import jakarta.validation.ConstraintViolationException;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpStatus;

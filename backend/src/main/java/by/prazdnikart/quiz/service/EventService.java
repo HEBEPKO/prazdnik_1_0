@@ -1,7 +1,7 @@
 package by.prazdnikart.quiz.service;
 
-import by.prazdnikart.quiz.dto.EventCreateUpdateRequest;
-import by.prazdnikart.quiz.dto.EventDto;
+import by.prazdnikart.quiz.service.dto.EventCreateUpdateRequest;
+import by.prazdnikart.quiz.service.dto.EventDto;
 import by.prazdnikart.quiz.entity.Event;
 import by.prazdnikart.quiz.exception.BadRequestException;
 import by.prazdnikart.quiz.exception.NotFoundException;

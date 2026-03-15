@@ -5,14 +5,20 @@
   "scripts": {
     "dev": "vite --host 0.0.0.0 --port 5173",
     "build": "vite build",
-    "preview": "vite preview --host 0.0.0.0 --port 4173"
+    "preview": "vite preview --host 0.0.0.0 --port 4173",
+    "test": "vitest",
+    "test:run": "vitest run --coverage"
   },
   "dependencies": {
+    "qrcode": "^1.5.4",
     "sockjs-client": "^1.6.1",
     "stompjs": "^2.3.3"
   },
   "devDependencies": {
-    "vite": "^5.1.6"
+    "vite": "^5.1.6",
+    "vitest": "^2.1.0",
+    "@vitest/coverage-v8": "^2.1.0",
+    "jsdom": "^25.0.0"
   }
 }
 

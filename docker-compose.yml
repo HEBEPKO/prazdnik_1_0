@@ -2,7 +2,7 @@
 
 services:
   db:
-    image: postgres:14
+    image: postgres:16
     environment:
       POSTGRES_DB: eventdb
       POSTGRES_USER: postgres
@@ -12,7 +12,7 @@ services:
     ports:
       - "5432:5432"
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U eventuser -d eventdb"]
+      test: ["CMD-SHELL", "pg_isready -U postgres -d eventdb"]
       interval: 10s
       timeout: 5s
       retries: 5
@@ -26,13 +26,15 @@ services:
       SPRING_DATASOURCE_URL: jdbc:postgresql://db:5432/eventdb
       SPRING_DATASOURCE_USERNAME: postgres
       SPRING_DATASOURCE_PASSWORD: neverko
-      TELEGRAM_BOT_TOKEN: your-telegram-bot-token
-      TELEGRAM_CHAT_ID: "-5012372630"
-      JWT_SECRET: change-me-minimum-32-characters-long
-      CORS_ALLOWED_ORIGIN: http://localhost
+      TELEGRAM_BOT_TOKEN: ${TELEGRAM_BOT_TOKEN}
+      TELEGRAM_CHAT_ID: ${TELEGRAM_CHAT_ID}
+      JWT_SECRET: ${JWT_SECRET}
+      CORS_ALLOWED_ORIGIN: ${CORS_ALLOWED_ORIGIN}
       SPRING_PROFILES_ACTIVE: prod
     ports:
       - "8080:8080"
+    env_file:
+      - .env.example
     volumes:
       - uploads:/uploads
 

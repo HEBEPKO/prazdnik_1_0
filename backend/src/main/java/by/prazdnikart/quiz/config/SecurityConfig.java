@@ -1,8 +1,6 @@
 package by.prazdnikart.quiz.config;
 
-import by.prazdnikart.quiz.dto.ApiErrorResponse;
 import by.prazdnikart.quiz.service.JwtService;
-import com.fasterxml.jackson.databind.ObjectMapper;
 import lombok.RequiredArgsConstructor;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -28,7 +26,6 @@ public class SecurityConfig {
 
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
-        JwtAuthenticationFilter userFilter = new JwtAuthenticationFilter(jwtService);
         JwtAdminAuthenticationFilter adminFilter = new JwtAdminAuthenticationFilter(jwtService);
 
         http.csrf(csrf -> csrf.disable())
@@ -38,23 +35,21 @@ public class SecurityConfig {
                     response.setStatus(HttpStatus.UNAUTHORIZED.value());
                     response.setCharacterEncoding(StandardCharsets.UTF_8.name());
                     response.setContentType(MediaType.APPLICATION_JSON_VALUE);
-                    ApiErrorResponse body = ApiErrorResponse.builder()
-                            .status(HttpStatus.UNAUTHORIZED.value())
-                            .error("Unauthorized")
-                            .build();
-                    response.getWriter().write(new ObjectMapper().writeValueAsString(body));
+                    String body = "{\"status\":401,\"error\":\"Unauthorized\"}";
+                    response.getWriter().write(body);
                 }))
                 .authorizeHttpRequests(auth -> auth
-                        .requestMatchers("/api/auth/**").permitAll()
                         .requestMatchers("/api/admin/login").permitAll()
+                        .requestMatchers("/api/registrations").permitAll()
+                        .requestMatchers(org.springframework.http.HttpMethod.POST, "/api/events/*/register").permitAll()
                         .requestMatchers("/uploads/**").permitAll()
                         .requestMatchers("/ws/**").permitAll()
                         .requestMatchers(org.springframework.http.HttpMethod.GET, "/api/events/**").permitAll()
+                        .requestMatchers(org.springframework.http.HttpMethod.GET, "/api/tickets/**").permitAll()
                         .requestMatchers("/api/admin/**").hasRole("ADMIN")
                         .anyRequest().authenticated()
                 )
-                .addFilterBefore(adminFilter, UsernamePasswordAuthenticationFilter.class)
-                .addFilterBefore(userFilter, UsernamePasswordAuthenticationFilter.class);
+                .addFilterBefore(adminFilter, UsernamePasswordAuthenticationFilter.class);
 
         return http.build();
     }

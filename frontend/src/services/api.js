@@ -27,6 +27,9 @@ export async function apiFetch(path, { method = 'GET', body, token } = {}) {
   });
 
   if (!res.ok) {
+    if (res.status === 401 && token) {
+      window.dispatchEvent(new CustomEvent('auth:unauthorized'));
+    }
     const msg = await parseError(res);
     const err = new Error(msg);
     err.status = res.status;
