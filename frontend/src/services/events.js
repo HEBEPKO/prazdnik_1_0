@@ -18,3 +18,7 @@ export function registerForEvent(id, data) {
 export function getRegistrationsByPhone(phone) {
   return apiFetch(`/registrations?phone=${encodeURIComponent(phone)}`);
 }
+
+export function getTicket(ticketId) {
+  return apiFetch(`/tickets/${encodeURIComponent(ticketId)}`);
+}

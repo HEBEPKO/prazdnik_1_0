@@ -1,5 +1,6 @@
 import { registerForEvent } from '../services/events.js';
 import { showToast } from './toast.js';
+import { navigate } from '../views/router.js';
 import QRCode from 'qrcode';
 
 let modalEl = null;
@@ -73,11 +74,24 @@ export function openRegisterModal(event, onSuccess) {
       qrContainer.appendChild(qrCanvas);
       box.appendChild(qrContainer);
 
+      const ticketUrl = `${window.location.origin}${window.location.pathname || ''}#/ticket/${reg.ticketId}`;
       const ticketInfo = document.createElement('p');
       ticketInfo.style.marginTop = '0.5rem';
       ticketInfo.style.fontSize = '0.85rem';
-      ticketInfo.textContent = `Билет: ${reg.ticketId}`;
+      ticketInfo.textContent = 'QR-код ведёт на страницу билета';
       box.appendChild(ticketInfo);
+
+      const openTicketBtn = document.createElement('button');
+      openTicketBtn.textContent = 'Открыть билет';
+      openTicketBtn.type = 'button';
+      openTicketBtn.style.marginTop = '0.5rem';
+      openTicketBtn.style.width = '100%';
+      openTicketBtn.addEventListener('click', () => {
+        closeRegisterModal();
+        navigate(`/ticket/${reg.ticketId}`);
+        onSuccess && onSuccess();
+      });
+      box.appendChild(openTicketBtn);
 
       const closeBtn = document.createElement('button');
       closeBtn.textContent = 'Закрыть';
@@ -89,7 +103,7 @@ export function openRegisterModal(event, onSuccess) {
       });
       box.appendChild(closeBtn);
 
-      QRCode.toCanvas(qrCanvas, reg.ticketId, { width: 200, margin: 2 }, (err) => {
+      QRCode.toCanvas(qrCanvas, ticketUrl, { width: 200, margin: 2 }, (err) => {
         if (err) console.error('QR error', err);
       });
     } catch (err) {

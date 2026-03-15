@@ -1,6 +1,7 @@
 import { renderHome } from './viewHome.js';
 import { renderEventDetail } from './viewEventDetail.js';
 import { renderMyRegistrations } from './viewMyRegistrations.js';
+import { renderTicket } from './viewTicket.js';
 import { renderAdminLogin } from './viewAdminLogin.js';
 import { renderAdminEvents } from './viewAdminEvents.js';
 import { renderAdminEventForm } from './viewAdminEventForm.js';
@@ -41,6 +42,14 @@ function route(hash) {
   if (path === '/my') {
     renderMyRegistrations(main);
     return;
+  }
+
+  if (path.startsWith('/ticket/')) {
+    const ticketId = path.split('/')[2];
+    if (ticketId) {
+      renderTicket(main, ticketId);
+      return;
+    }
   }
 
   if (path === '/admin/login') {

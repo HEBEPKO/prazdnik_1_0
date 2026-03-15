@@ -6,6 +6,7 @@ import by.prazdnikart.quiz.entity.Event;
 import by.prazdnikart.quiz.entity.Registration;
 import by.prazdnikart.quiz.exception.BadRequestException;
 import by.prazdnikart.quiz.exception.ConflictException;
+import by.prazdnikart.quiz.exception.NotFoundException;
 import by.prazdnikart.quiz.repository.EventRepository;
 import by.prazdnikart.quiz.repository.RegistrationRepository;
 import lombok.RequiredArgsConstructor;
@@ -90,6 +91,15 @@ public class RegistrationService {
         return registrationRepository.countByEventAndStatus(event, "ACTIVE");
     }
 
+    public RegistrationDto getTicketByTicketId(String ticketId) {
+        Registration reg = registrationRepository.findByTicketId(ticketId)
+                .orElseThrow(() -> new NotFoundException("Билет не найден"));
+        if (!"ACTIVE".equals(reg.getStatus())) {
+            throw new NotFoundException("Билет недействителен");
+        }
+        return toDto(reg);
+    }
+
     private void sendNotifications(Registration reg) {
         try {
             telegramNotificationService.notifyNewRegistration(reg);
@@ -108,7 +118,9 @@ public class RegistrationService {
                 .id(r.getId())
                 .eventId(r.getEvent().getId())
                 .eventTitle(r.getEvent().getTitle())
+                .eventLocation(r.getEvent().getLocation())
                 .eventDateTime(r.getEvent().getDateTime())
+                .eventPrice(r.getEvent().getPrice())
                 .registrationTime(r.getRegistrationTime())
                 .status(r.getStatus())
                 .participantName(r.getParticipantName())

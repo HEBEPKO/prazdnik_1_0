@@ -24,7 +24,7 @@ public class TelegramNotificationService {
 
     public void notifyNewRegistration(Registration registration) {
         if (botToken == null || botToken.isBlank() || chatId == null || chatId.isBlank()) {
-            log.info("Telegram config not set, skip notify");
+            log.warn("Telegram: TELEGRAM_BOT_TOKEN или TELEGRAM_CHAT_ID не заданы. Добавьте в .env в корне проекта.");
             return;
         }
 
@@ -47,6 +47,12 @@ public class TelegramNotificationService {
                 {"chat_id":"%s","text":"%s"}
                 """.formatted(chatId, text.replace("\"", "\\\"").replace("\n", "\\n"));
 
-        restTemplate.exchange(url, HttpMethod.POST, new HttpEntity<>(body, headers), String.class);
+        try {
+            restTemplate.exchange(url, HttpMethod.POST, new HttpEntity<>(body, headers), String.class);
+            log.info("Telegram: уведомление отправлено в чат {}", chatId);
+        } catch (Exception e) {
+            log.error("Telegram: ошибка отправки — {}", e.getMessage());
+            throw e;
+        }
     }
 }

@@ -1,0 +1,22 @@
+# Запуск без Docker с локальным PostgreSQL
+# Использование: mvn spring-boot:run "-Dspring-boot.run.profiles=local"
+# Требуется: установленный и запущенный PostgreSQL, БД quiz (или другая)
+
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/eventdb
+    username: postgres
+    password: neverko
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    database-platform: org.hibernate.dialect.PostgreSQLDialect
+    hibernate:
+      ddl-auto: update  # чистый первый запуск, схема пересоздаётся
+
+app:
+  event:
+    seed-enabled: true
+  uploads:
+    dir: ./uploads
+  cors:
+    allowed-origin: http://localhost:5173

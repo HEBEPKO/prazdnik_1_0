@@ -29,6 +29,12 @@ Thumbs.db
 !.env.example
 docker-compose.override.yml
 
+# Test / build artifacts
+coverage/
+backend/logs/
+logs/
+backend/uploads/
+
 # VSCode / Editor
 .vscode/
 *.swp

@@ -24,7 +24,12 @@ public class EventRegistrationController {
     }
 
     @GetMapping("/api/registrations")
-    public List<RegistrationDto> getByPhone(@RequestParam String phone) {
+    public List<RegistrationDto> getByPhone(@RequestParam("phone") String phone) {
         return registrationService.getRegistrationsByPhone(phone);
+    }
+
+    @GetMapping("/api/tickets/{ticketId}")
+    public RegistrationDto getTicket(@PathVariable("ticketId") String ticketId) {
+        return registrationService.getTicketByTicketId(ticketId);
     }
 }

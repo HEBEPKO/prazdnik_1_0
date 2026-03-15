@@ -1,0 +1,29 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:testdb;DB_CLOSE_DELAY=-1
+    username: sa
+    password:
+    driver-class-name: org.h2.Driver
+  jpa:
+    database-platform: org.hibernate.dialect.H2Dialect
+    hibernate:
+      ddl-auto: create-drop
+
+app:
+  jwt:
+    secret: test-secret-must-be-at-least-32-characters-long
+    user-expiration-seconds: 3600
+    admin-expiration-seconds: 60
+  cors:
+    allowed-origin: http://localhost:5173
+  uploads:
+    dir: ./target/test-uploads
+  admin:
+    seed-enabled: false
+    event:
+      seed-enabled: false
+
+telegram:
+  bot:
+    token: ""
+    chat-id: ""

@@ -1,4 +1,5 @@
 import { getRegistrationsByPhone } from '../services/events.js';
+import { navigate } from './router.js';
 import QRCode from 'qrcode';
 
 export async function renderMyRegistrations(main) {
@@ -13,12 +14,12 @@ export async function renderMyRegistrations(main) {
 
   const form = document.createElement('form');
   form.innerHTML = `
-    <input type="tel" name="phone" placeholder="+375291234567" required style="padding:0.5rem;margin-right:0.5rem" />
+    <input type="tel" name="phoneNumber" placeholder="+375291234567" required style="padding:0.5rem;margin-right:0.5rem" />
     <button type="submit">Показать</button>
   `;
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
-    const phone = form.phone.value.trim();
+    const phone = form.phoneNumber.value.trim();
     if (!phone) return;
     try {
       const regs = await getRegistrationsByPhone(phone);
@@ -47,7 +48,14 @@ export async function renderMyRegistrations(main) {
         if (qrContainer) {
           const canvas = document.createElement('canvas');
           qrContainer.appendChild(canvas);
-          QRCode.toCanvas(canvas, r.ticketId, { width: 120, margin: 2 }, () => {});
+          const ticketUrl = `${window.location.origin}${window.location.pathname || ''}#/ticket/${r.ticketId}`;
+          QRCode.toCanvas(canvas, ticketUrl, { width: 120, margin: 2 }, () => {});
+          const openBtn = document.createElement('button');
+          openBtn.textContent = 'Открыть билет';
+          openBtn.type = 'button';
+          openBtn.style.marginTop = '0.5rem';
+          openBtn.addEventListener('click', () => navigate(`/ticket/${r.ticketId}`));
+          qrContainer.appendChild(openBtn);
         }
         listEl.appendChild(card);
       });
