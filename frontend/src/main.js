@@ -1,3 +1,4 @@
+import './css/normalize.css'
 import './App.css';
 import { initAdminAuthState, logoutAdmin } from './state/adminAuth.js';
 import { initLayout, renderHeader } from './views/layout.js';

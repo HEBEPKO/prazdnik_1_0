@@ -1,0 +1,81 @@
+html {
+    box-sizing: border-box;
+  }
+  
+  *,
+  *::before,
+  *::after {
+    box-sizing: inherit;
+  }
+  
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+  
+  img {
+    max-width: 100%;
+    min-height: 100%;
+  }
+  
+  body,
+  .ui-widget {
+    font-family: "OpenSans", sans-serif;
+    font-weight: 400;
+    min-width: 320px;
+    background-color: var(--white-color);
+  }
+  
+  :root {
+    --white-color: #ffffff;
+    --black-color: #000000;
+    --dustygray-color: #999999;
+    --blue-color: #0d0debee;
+    --blue-color-hover: #0d0deb70;
+    --headerHeight: 100px;
+  }
+  
+  /* //////////////////////////// *glob* /////////////////////// */
+  .list-reset {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: 0;
+  }
+  
+  .btn-reset {
+    padding: 0;
+    border: none;
+    background-color: transparent;
+    cursor: pointer;
+  }
+  
+  .container {
+    max-width: 1700px;
+    padding: 0 50px;
+    margin: 0 auto;
+  }
+  
+  .header {
+      box-shadow: -12px 4px 6px 8px rgba(20, 29, 151, 0.13);
+  }
+  
+  
+  .body__wraper {
+    overflow: hidden;
+    width: 100%;
+    position: relative;
+  }
+
+  .link {
+    color: var(--blue-color);
+    border-bottom: 1px solid transparent;
+    transition-property: color border-bottom;
+    transition-duration: 0.3s;
+    transition-timing-function: ease-in-out;
+  }
+  
+  .link:hover {
+    border-bottom-color: var(--blue-color-hover);
+    color: var(--blue-color-hover);
+  }

@@ -1,0 +1,142 @@
+
+  
+  /* //////////////////////////// *header* /////////////////////// */
+.header {
+  background-color: var(--black-color);
+}
+
+.header__container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 40px;
+  padding-bottom: 40px;
+}
+
+.nav__list {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.nav__item {
+  position: relative;
+  cursor: pointer;
+}
+
+.nav__link {
+  font-size: 18px;
+  line-height: 36px;
+  color: var(--white-color);
+}
+
+.nav__link::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+}
+
+.nav__item {
+  padding: 10px 5px 10px 5px;
+}
+
+.nav__item:not(:last-child) {
+  margin-right: 25px;
+}
+
+.burger {
+  display: none;
+  width: 30px;
+  height: 30px;
+  align-items: center;
+  cursor: pointer;
+}
+
+.burger__span {
+  display: block;
+  position: relative;
+  width: 30px;
+  height: 3px;
+  background-color: var(--white-color);
+}
+
+.burger__span::before,
+.burger__span::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 100%;
+  height: 100%;
+  background-color: var(--white-color);
+  transition-property: rotate, transform, transform-origin;
+  transition-duration: 0.2s;
+  transition-timing-function: ease-in-out;
+}
+
+.burger__span::before {
+  transform: translateY(-10px);
+}
+
+.burger__span::after {
+  transform: translateY(10px);
+}
+
+
+/* //////////////////////////// *burger крестик* /////////////////////// */
+.nav.active ~ .burger .burger__span::before {
+  transform-origin: 15% -130%;
+  rotate: 45deg;
+}
+
+.nav.active ~ .burger .burger__span::after {
+  transform-origin: 7% 150%;
+  rotate: -45deg;
+}
+
+.nav.active ~ .burger .burger__span {
+  background-color: transparent;
+}
+
+@media (max-width: 992px) {
+  .burger {
+    display: block;
+  }
+  .nav {
+    position: absolute;
+    right: -350px;
+    top: var(--headerHeight);
+    width: 350px;
+    visibility: hidden;
+    padding-top: 20px;
+    padding-right: 20px;
+    padding-bottom: 20px;
+    padding-left: 20px;
+    background-color: var(--dustygray-color);
+    transition-property: transform, visibility;
+    transition-duration: .5s;
+    transition-timing-function: ease-in-out;
+  }
+  .nav__list {
+    display: block;
+  }
+  .nav__item {
+    text-align: center;
+  }
+  .nav__item:not(:last-child) {
+      margin-right: 0;
+      border-bottom: 2px solid var(--white-color);
+  }
+  .active {
+    transform: translateX(-100%);
+    visibility: visible;
+  }
+  .nav__link {
+    color: var(--black-color);
+  }
+
+}

@@ -5,10 +5,27 @@ export async function renderHome(main) {
   main.innerHTML = '<p>Загрузка...</p>';
   try {
     const events = await getEvents();
-    const container = document.createElement('div');
+    if (!Array.isArray(events)) {
+      throw new Error('Некорректный ответ сервера');
+    }
+
+    const container = document.createElement('section');
+    container.className = 'events-section';
     const title = document.createElement('h1');
     title.textContent = 'Предстоящие квизы';
     container.appendChild(title);
+
+    if (events.length === 0) {
+      const empty = document.createElement('p');
+      empty.className = 'event-card-meta';
+      empty.style.marginTop = '1rem';
+      empty.textContent =
+        'Сейчас нет предстоящих квизов. Добавьте мероприятие в админке с датой в будущем — оно появится здесь.';
+      container.appendChild(empty);
+      main.innerHTML = '';
+      main.appendChild(container);
+      return;
+    }
 
     const grid = document.createElement('div');
     grid.className = 'event-grid';
@@ -47,6 +64,7 @@ export async function renderHome(main) {
       footer.className = 'event-card-footer';
 
       const linkMore = document.createElement('a');
+      linkMore.className = 'link';
       linkMore.href = `#/event/${ev.id}`;
       linkMore.textContent = 'Подробнее';
       footer.appendChild(linkMore);

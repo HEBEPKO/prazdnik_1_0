@@ -26,9 +26,12 @@ public class EventSeeder implements CommandLineRunner {
     @Override
     public void run(String... args) {
         if (!seedEnabled) return;
-        if (eventRepository.count() > 0) return;
-
         LocalDateTime now = LocalDateTime.now();
+        boolean hasUpcoming = !eventRepository
+                .findByDeletedFalseAndDateTimeAfterOrderByDateTimeAsc(now)
+                .isEmpty();
+        if (hasUpcoming) return;
+
         Event e1 = Event.builder()
                 .title("Квиз «Праздник-АРТ»")
                 .description("Увлекательный квиз для команд. Вопросы на логику, эрудицию и чувство юмора.")
@@ -53,6 +56,6 @@ public class EventSeeder implements CommandLineRunner {
 
         eventRepository.save(e1);
         eventRepository.save(e2);
-        log.info("Seeded 2 test events for browser testing");
+        log.info("Seeded 2 upcoming test events (no future events were in DB)");
     }
 }
