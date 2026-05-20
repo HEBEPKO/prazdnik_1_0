@@ -1,8 +1,10 @@
 import { getEvent } from '../services/events.js';
 import { openRegisterModal } from '../ui/registerModal.js';
+import { formatEventDateTime } from '../ui/formaterData.js';
+import { showLoading, showError, setMainContent } from '../ui/viewHelpers.js';
 
 export async function renderEventDetail(main, id) {
-  main.innerHTML = '<p>Загрузка...</p>';
+  showLoading(main);
   try {
     const ev = await getEvent(id);
     const container = document.createElement('div');
@@ -27,7 +29,7 @@ export async function renderEventDetail(main, id) {
     }
 
     const meta = document.createElement('p');
-    meta.textContent = `${new Date(ev.dateTime).toLocaleString('ru-RU')} • ${ev.location}`;
+    meta.textContent = `${formatEventDateTime(ev.dateTime)} • ${ev.location}`;
     container.appendChild(meta);
 
     const price = document.createElement('p');
@@ -47,9 +49,8 @@ export async function renderEventDetail(main, id) {
     });
     container.appendChild(btn);
 
-    main.innerHTML = '';
-    main.appendChild(container);
+    setMainContent(main, container);
   } catch (e) {
-    main.innerHTML = `<p style="color:red">${e.message}</p>`;
+    showError(main, e.message);
   }
 }

@@ -1,0 +1,20 @@
+# Docker / production profile (SPRING_PROFILES_ACTIVE=prod)
+
+spring:
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: false
+
+logging:
+  level:
+    root: INFO
+    by.prazdnikart.quiz: INFO
+
+app:
+  event:
+    seed-enabled: false
+  admin:
+    seed-enabled: false
+  uploads:
+    dir: /uploads

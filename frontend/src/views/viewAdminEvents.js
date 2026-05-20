@@ -2,17 +2,16 @@ import { adminAuthState } from '../state/adminAuth.js';
 import { adminDeleteEvent, adminGetEvents } from '../services/admin.js';
 import { navigate } from './router.js';
 import { showToast } from '../ui/toast.js';
+import { formatEventDateTime } from '../ui/formaterData.js';
+import { showLoading, showError, setMainContent, requireAdmin } from '../ui/viewHelpers.js';
 import { subscribeRegistrations } from '../ws.js';
 
 let unsubscribe = null;
 
 export async function renderAdminEvents(main) {
-  if (!adminAuthState.token) {
-    navigate('/admin/login');
-    return;
-  }
+  if (!requireAdmin()) return;
 
-  main.innerHTML = '<p>Загрузка...</p>';
+  showLoading(main);
   try {
     const events = await adminGetEvents(adminAuthState.token);
 
@@ -48,9 +47,9 @@ export async function renderAdminEvents(main) {
     const tbody = document.createElement('tbody');
     events.forEach((ev) => {
       const tr = document.createElement('tr');
-      tr.innerHTML = `<td>${ev.id}</td><td>${ev.title}</td><td>${new Date(
+      tr.innerHTML = `<td>${ev.id}</td><td>${ev.title}</td><td>${formatEventDateTime(
         ev.dateTime
-      ).toLocaleString('ru-RU')}</td><td>${ev.location}</td><td>${ev.availableSeats}/${ev.totalSeats}</td>`;
+      )}</td><td>${ev.location}</td><td>${ev.availableSeats}/${ev.totalSeats}</td>`;
       const tdActions = document.createElement('td');
 
       const edit = document.createElement('a');
@@ -94,15 +93,13 @@ export async function renderAdminEvents(main) {
     table.appendChild(tbody);
     container.appendChild(table);
 
-    main.innerHTML = '';
-    main.appendChild(container);
+    setMainContent(main, container);
 
     if (unsubscribe) unsubscribe();
     unsubscribe = subscribeRegistrations((reg) => {
       showToast(`Новая регистрация: ${reg.participantName} на "${reg.eventTitle}"`);
     });
   } catch (e) {
-    main.innerHTML = `<p style="color:red">${e.message}</p>`;
+    showError(main, e.message);
   }
 }
-

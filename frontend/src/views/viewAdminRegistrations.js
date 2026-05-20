@@ -1,19 +1,17 @@
 import { adminAuthState } from '../state/adminAuth.js';
 import { adminGetRegistrations } from '../services/admin.js';
-import { navigate } from './router.js';
-import { subscribeRegistrations } from '../ws.js';
 import { showToast } from '../ui/toast.js';
+import { formatEventDateTime } from '../ui/formaterData.js';
+import { showLoading, showError, setMainContent, requireAdmin } from '../ui/viewHelpers.js';
+import { subscribeRegistrations } from '../ws.js';
 
 let unsubscribeRegs = null;
 
 export async function renderAdminRegistrations(main, id) {
-  if (!adminAuthState.token) {
-    navigate('/admin/login');
-    return;
-  }
+  if (!requireAdmin()) return;
 
   const eventId = Number(id);
-  main.innerHTML = '<p>Загрузка...</p>';
+  showLoading(main);
   try {
     const regs = await adminGetRegistrations(eventId, adminAuthState.token);
 
@@ -35,17 +33,16 @@ export async function renderAdminRegistrations(main, id) {
     const tbody = document.createElement('tbody');
     regs.forEach((r) => {
       const tr = document.createElement('tr');
-      tr.innerHTML = `<td>${r.id}</td><td>${r.participantName || ''}</td><td>${r.phoneNumber}</td><td>${r.teamSize || 1}</td><td><code>${r.ticketId || ''}</code></td><td>${new Date(
+      tr.innerHTML = `<td>${r.id}</td><td>${r.participantName || ''}</td><td>${r.phoneNumber}</td><td>${r.teamSize || 1}</td><td><code>${r.ticketId || ''}</code></td><td>${formatEventDateTime(
         r.registrationTime
-      ).toLocaleString('ru-RU')}</td><td>${r.status}</td>`;
+      )}</td><td>${r.status}</td>`;
       tbody.appendChild(tr);
     });
     table.appendChild(tbody);
 
     container.appendChild(table);
 
-    main.innerHTML = '';
-    main.appendChild(container);
+    setMainContent(main, container);
 
     if (unsubscribeRegs) unsubscribeRegs();
     unsubscribeRegs = subscribeRegistrations((reg) => {
@@ -55,7 +52,6 @@ export async function renderAdminRegistrations(main, id) {
       }
     });
   } catch (e) {
-    main.innerHTML = `<p style="color:red">${e.message}</p>`;
+    showError(main, e.message);
   }
 }
-

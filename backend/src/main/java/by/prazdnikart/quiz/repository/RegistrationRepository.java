@@ -13,7 +13,6 @@ public interface RegistrationRepository extends JpaRepository<Registration, Long
 
     @EntityGraph(attributePaths = "event")
     List<Registration> findByPhoneNumberAndStatus(String phoneNumber, String status);
-    List<Registration> findByEventAndStatus(Event event, String status);
     long countByEventAndStatus(Event event, String status);
 
     @EntityGraph(attributePaths = "event")

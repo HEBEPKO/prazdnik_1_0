@@ -18,9 +18,8 @@ html {
     min-height: 100%;
   }
   
-  body,
-  .ui-widget {
-    font-family: "OpenSans", sans-serif;
+  body {
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
     font-weight: 400;
     min-width: 320px;
     background-color: var(--white-color);

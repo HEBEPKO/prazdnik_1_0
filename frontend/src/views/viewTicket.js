@@ -1,8 +1,9 @@
 import { getTicket } from '../services/events.js';
-import { formatData, formatTime } from '../ui/formaterData.js';
+import { formatData, formatTime, formatPrice } from '../ui/formaterData.js';
+import { showLoading, showError, setMainContent } from '../ui/viewHelpers.js';
 
 export async function renderTicket(main, ticketId) {
-  main.innerHTML = '<p>Загрузка билета...</p>';
+  showLoading(main, 'Загрузка билета...');
   try {
     const ticket = await getTicket(ticketId);
     const container = document.createElement('div');
@@ -13,17 +14,10 @@ export async function renderTicket(main, ticketId) {
     card.style.maxWidth = '480px';
     card.style.margin = '0 auto';
 
-    const formatPrice = (p) => {
-      if (p == null) return '—';
-      const n = typeof p === 'number' ? p : parseFloat(p);
-      return isNaN(n) ? '—' : `${n.toFixed(2)} BYN`;
-    };
-
     const eventDate = ticket.eventDateTime ? new Date(ticket.eventDateTime) : null;
     const formattedDate = eventDate ? formatData(eventDate) : '—';
     const formattedTime = eventDate ? formatTime(eventDate) : '—';
 
-    console.log(formattedDate);
     card.innerHTML = `
       <div class="event-card-content">
         <h1 style="margin:0 0 1rem;font-size:1.5rem">Билет на мероприятие</h1>
@@ -32,7 +26,7 @@ export async function renderTicket(main, ticketId) {
         <strong>Дата:</strong>
           <span>📅 ${formattedDate}</span>
         <strong>Время:</strong>
-          <span>📅 ${formattedTime}</span>
+          <span>🕐 ${formattedTime}</span>
         </div>
         ${ticket.eventLocation ? `<div class="event-card-meta">📍 ${ticket.eventLocation}</div>` : ''}
         ${ticket.eventPrice != null ? `<div class="event-card-meta">💰 ${formatPrice(ticket.eventPrice)}</div>` : ''}
@@ -44,9 +38,8 @@ export async function renderTicket(main, ticketId) {
     `;
 
     container.appendChild(card);
-    main.innerHTML = '';
-    main.appendChild(container);
+    setMainContent(main, container);
   } catch (err) {
-    main.innerHTML = `<p style="color:red">${err.message || 'Билет не найден'}</p>`;
+    showError(main, err.message || 'Билет не найден');
   }
 }

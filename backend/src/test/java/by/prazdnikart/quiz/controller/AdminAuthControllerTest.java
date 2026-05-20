@@ -2,7 +2,6 @@ package by.prazdnikart.quiz.controller;
 
 import by.prazdnikart.quiz.entity.Admin;
 import by.prazdnikart.quiz.repository.AdminRepository;
-import by.prazdnikart.quiz.service.JwtService;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
@@ -32,9 +31,6 @@ class AdminAuthControllerTest {
 
     @Autowired
     private PasswordEncoder passwordEncoder;
-
-    @Autowired
-    private JwtService jwtService;
 
     @Test
     void login_validCredentials_returnsToken() throws Exception {

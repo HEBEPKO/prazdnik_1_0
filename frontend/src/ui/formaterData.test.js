@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { formatData, formatTime } from './formaterData.js';
+import { formatData, formatTime, formatEventDateTime, formatPrice } from './formaterData.js';
 
 describe('formaterData', () => {
   it('formatData returns DD-MM-YY', () => {
@@ -20,5 +20,15 @@ describe('formaterData', () => {
   it('formatTime pads single digit hours/minutes', () => {
     const d = new Date(2026, 0, 1, 9, 5);
     expect(formatTime(d)).toBe('09:05');
+  });
+
+  it('formatEventDateTime formats ISO string', () => {
+    const result = formatEventDateTime('2026-03-08T19:00:00');
+    expect(result).toMatch(/08\.03\.2026/);
+  });
+
+  it('formatPrice returns BYN string', () => {
+    expect(formatPrice(15)).toBe('15.00 BYN');
+    expect(formatPrice(null)).toBe('—');
   });
 });

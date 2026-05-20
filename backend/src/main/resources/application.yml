@@ -11,16 +11,8 @@ spring:
 
   jpa:
     hibernate:
-      ddl-auto: drop-create
+      ddl-auto: validate
     open-in-view: false
-    show-sql: true
-    properties:
-      hibernate:
-        format_sql: true
-        use_sql_comments: true
-        generate_statistics: true
-        generate_statistics_format: json
-        generate_statistics_format_version: 1
   jackson:
     serialization:
       WRITE_DATES_AS_TIMESTAMPS: false
@@ -40,25 +32,18 @@ management:
 
 logging:
   level:
-    org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping: TRACE
-    org.springframework.web.servlet.DispatcherServlet: DEBUG
-    org.springframework.boot.context.config: DEBUG
     root: INFO
     by.prazdnikart.quiz: INFO
-    # Добавляем:
-    org.hibernate.SQL: DEBUG
-    org.hibernate.orm.jdbc.bind: TRACE
+
 app:
   jwt:
     secret: ${JWT_SECRET:dev-secret-change-me-please-32-chars-min}
-    user-expiration-seconds: 604800   # 7 days
-    admin-expiration-seconds: 3600    # 1 hour
+    user-expiration-seconds: 604800
+    admin-expiration-seconds: 3600
   cors:
     allowed-origin: ${CORS_ALLOWED_ORIGIN:http://localhost}
   uploads:
     dir: ${UPLOAD_DIR:/uploads}
-  sms:
-    code-ttl-seconds: 300
   admin:
     seed-enabled: ${ADMIN_SEED_ENABLED:true}
     username: ${ADMIN_USERNAME:admin}
@@ -68,4 +53,3 @@ telegram:
   bot:
     token: ${TELEGRAM_BOT_TOKEN:}
     chat-id: ${TELEGRAM_CHAT_ID:}
-

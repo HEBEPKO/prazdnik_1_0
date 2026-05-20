@@ -1,8 +1,10 @@
 import { getEvents } from '../services/events.js';
 import { openRegisterModal } from '../ui/registerModal.js';
+import { formatEventDateTime } from '../ui/formaterData.js';
+import { showLoading, showError, setMainContent } from '../ui/viewHelpers.js';
 
 export async function renderHome(main) {
-  main.innerHTML = '<p>Загрузка...</p>';
+  showLoading(main);
   try {
     const events = await getEvents();
     if (!Array.isArray(events)) {
@@ -22,8 +24,7 @@ export async function renderHome(main) {
       empty.textContent =
         'Сейчас нет предстоящих квизов. Добавьте мероприятие в админке с датой в будущем — оно появится здесь.';
       container.appendChild(empty);
-      main.innerHTML = '';
-      main.appendChild(container);
+      setMainContent(main, container);
       return;
     }
 
@@ -52,7 +53,7 @@ export async function renderHome(main) {
 
       const meta1 = document.createElement('div');
       meta1.className = 'event-card-meta';
-      meta1.textContent = `${new Date(ev.dateTime).toLocaleString('ru-RU')} • ${ev.location}`;
+      meta1.textContent = `${formatEventDateTime(ev.dateTime)} • ${ev.location}`;
       content.appendChild(meta1);
 
       const meta2 = document.createElement('div');
@@ -84,9 +85,8 @@ export async function renderHome(main) {
       grid.appendChild(card);
     });
 
-    main.innerHTML = '';
-    main.appendChild(container);
+    setMainContent(main, container);
   } catch (e) {
-    main.innerHTML = `<p style="color:red">${e.message}</p>`;
+    showError(main, e.message);
   }
 }

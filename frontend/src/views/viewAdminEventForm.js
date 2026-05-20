@@ -1,14 +1,12 @@
 import { adminAuthState } from '../state/adminAuth.js';
 import { adminCreateOrUpdateEvent, adminGetEvent } from '../services/admin.js';
 import { navigate } from './router.js';
+import { showLoading, showError, setMainContent, requireAdmin } from '../ui/viewHelpers.js';
 
 export async function renderAdminEventForm(main, id) {
-  if (!adminAuthState.token) {
-    navigate('/admin/login');
-    return;
-  }
+  if (!requireAdmin()) return;
 
-  main.innerHTML = '<p>Загрузка...</p>';
+  showLoading(main);
 
   const isEdit = Boolean(id);
   let formState = {
@@ -163,10 +161,8 @@ export async function renderAdminEventForm(main, id) {
     });
 
     container.appendChild(form);
-    main.innerHTML = '';
-    main.appendChild(container);
+    setMainContent(main, container);
   } catch (e) {
-    main.innerHTML = `<p style="color:red">${e.message}</p>`;
+    showError(main, e.message);
   }
 }
-

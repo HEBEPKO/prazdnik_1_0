@@ -3,6 +3,23 @@ import { navigate } from './router.js';
 
 let appShell = null;
 
+function createNavLink(path, label) {
+  const li = document.createElement('li');
+  li.className = 'header__nav-item nav__item';
+
+  const link = document.createElement('a');
+  link.href = path === '/' ? '#/' : `#${path}`;
+  link.className = 'header__nav-link nav__link';
+  link.textContent = label;
+  link.addEventListener('click', (e) => {
+    e.preventDefault();
+    navigate(path);
+  });
+
+  li.appendChild(link);
+  return li;
+}
+
 export function initLayout(root) {
   root.className = 'body__wraper';
   root.innerHTML = '';
@@ -15,7 +32,7 @@ export function initLayout(root) {
   header.id = 'app-header';
 
   const containerHeader = document.createElement('div');
-  containerHeader.className = 'container app header-container';
+  containerHeader.className = 'container app-bar header__container';
 
   const logoLink = document.createElement('a');
   logoLink.href = '#/';
@@ -31,48 +48,9 @@ export function initLayout(root) {
 
   const navList = document.createElement('ul');
   navList.className = 'header__nav-list nav__list list-reset';
-
-  const navItemHome = document.createElement('li');
-  navItemHome.className = 'header__nav-item nav__item';
-
-  const linkHome = document.createElement('a');
-  linkHome.href = '#/';
-  linkHome.className = 'header__nav-link nav__link';
-  linkHome.textContent = 'Квизы';
-  linkHome.addEventListener('click', (e) => {
-    e.preventDefault();
-    navigate('/');
-  });
-  navItemHome.appendChild(linkHome);
-  navList.appendChild(navItemHome);
-
-  const navItemMy = document.createElement('li');
-  navItemMy.className = 'header__nav-item nav__item';
-
-  const linkMy = document.createElement('a');
-  linkMy.href = '#/my';
-  linkMy.className = 'header__nav-link nav__link';
-  linkMy.textContent = 'Мои записи';
-  linkMy.addEventListener('click', (e) => {
-    e.preventDefault();
-    navigate('/my');
-  });
-  navItemMy.appendChild(linkMy);
-  navList.appendChild(navItemMy);
-
-  const navItemAdmin = document.createElement('li');
-  navItemAdmin.className = 'header__nav-item nav__item';
-
-  const linkAdmin = document.createElement('a');
-  linkAdmin.href = '#/admin/events';
-  linkAdmin.className = 'header__nav-link nav__link';
-  linkAdmin.textContent = 'Админка';
-  linkAdmin.addEventListener('click', (e) => {
-    e.preventDefault();
-    navigate('/admin/events');
-  });
-  navItemAdmin.appendChild(linkAdmin);
-  navList.appendChild(navItemAdmin);
+  navList.appendChild(createNavLink('/', 'Квизы'));
+  navList.appendChild(createNavLink('/my', 'Мои записи'));
+  navList.appendChild(createNavLink('/admin/events', 'Админка'));
 
   const btnBurger = document.createElement('button');
   btnBurger.className = 'header__burger burger nav__btn btn-reset';
@@ -80,7 +58,6 @@ export function initLayout(root) {
   btnBurger.addEventListener('click', () => {
     nav.classList.toggle('active');
   });
-  
 
   const authActions = document.createElement('div');
   authActions.className = 'auth-actions';
@@ -102,9 +79,9 @@ export function initLayout(root) {
   footer.id = 'app-footer';
 
   const containerFooter = document.createElement('div');
-  containerFooter.className = 'container app footer-container';
+  containerFooter.className = 'container footer-container';
   containerFooter.innerHTML = '<p>©Авторские права принадлежат Частному Предприятию "Станции Праздник", 2026. Все права защищены.</p>';
-  
+
   footer.appendChild(containerFooter);
 
   app.appendChild(header);
@@ -136,8 +113,4 @@ export function renderHeader() {
     });
     authActions.appendChild(btnAdminLogout);
   }
-}
-
-export function getMainContainer() {
-  return appShell?.main || document.getElementById('app-main');
 }

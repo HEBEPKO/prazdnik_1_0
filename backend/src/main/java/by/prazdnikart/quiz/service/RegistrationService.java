@@ -15,7 +15,7 @@ import org.springframework.dao.OptimisticLockingFailureException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import java.time.ZoneId;
+import java.time.LocalDateTime;
 import java.util.List;
 import java.util.UUID;
 
@@ -31,7 +31,7 @@ public class RegistrationService {
 
     @Transactional
     public RegistrationDto register(Event event, RegisterEventRequest request) {
-        if (event.getDateTime().isBefore(java.time.LocalDateTime.now())) {
+        if (event.getDateTime().isBefore(LocalDateTime.now())) {
             throw new BadRequestException("Нельзя записаться на прошедшее событие");
         }
 

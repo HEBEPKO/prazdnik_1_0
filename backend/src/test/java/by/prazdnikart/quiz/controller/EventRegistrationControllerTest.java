@@ -1,11 +1,9 @@
 package by.prazdnikart.quiz.controller;
 
 import by.prazdnikart.quiz.entity.Event;
-import by.prazdnikart.quiz.entity.Registration;
 import by.prazdnikart.quiz.service.EventService;
 import by.prazdnikart.quiz.service.RegistrationService;
 import by.prazdnikart.quiz.service.dto.RegistrationDto;
-import com.fasterxml.jackson.databind.ObjectMapper;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
@@ -20,7 +18,6 @@ import java.time.LocalDateTime;
 import java.util.List;
 
 import static org.mockito.ArgumentMatchers.any;
-import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.when;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
@@ -32,9 +29,6 @@ class EventRegistrationControllerTest {
 
     @Autowired
     private MockMvc mockMvc;
-
-    @Autowired
-    private ObjectMapper objectMapper;
 
     @MockBean
     private EventService eventService;

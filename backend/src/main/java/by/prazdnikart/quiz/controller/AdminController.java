@@ -62,7 +62,7 @@ public class AdminController {
             throw new ConflictException("Нельзя удалить событие: есть активные регистрации");
         }
         eventService.softDelete(id);
-        return Map.of("status", "delite");
+        return Map.of("status", "deleted");
     }
 
     @GetMapping("/events/{id}/registrations")

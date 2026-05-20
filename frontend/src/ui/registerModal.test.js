@@ -6,8 +6,6 @@ vi.mock('./toast.js', () => ({ showToast: vi.fn() }));
 vi.mock('../views/router.js', () => ({ navigate: vi.fn() }));
 vi.mock('qrcode', () => ({ default: { toCanvas: vi.fn((canvas, url, opts, cb) => cb?.(null)) } }));
 
-import { registerForEvent } from '../services/events.js';
-
 describe('registerModal', () => {
   const event = { id: 1, title: 'Quiz' };
 

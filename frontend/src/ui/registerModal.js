@@ -1,7 +1,7 @@
 import { registerForEvent } from '../services/events.js';
 import { showToast } from './toast.js';
 import { navigate } from '../views/router.js';
-import QRCode from 'qrcode';
+import { renderTicketQr } from './viewHelpers.js';
 
 let modalEl = null;
 
@@ -9,6 +9,9 @@ export function openRegisterModal(event, onSuccess) {
   if (!modalEl) {
     modalEl = document.createElement('div');
     modalEl.className = 'modal-backdrop';
+    modalEl.addEventListener('click', (e) => {
+      if (e.target === modalEl) closeRegisterModal();
+    });
     document.body.appendChild(modalEl);
   }
   modalEl.innerHTML = '';
@@ -70,11 +73,10 @@ export function openRegisterModal(event, onSuccess) {
       const qrContainer = document.createElement('div');
       qrContainer.style.marginTop = '1rem';
       qrContainer.style.textAlign = 'center';
-      const qrCanvas = document.createElement('canvas');
-      qrContainer.appendChild(qrCanvas);
       box.appendChild(qrContainer);
 
-      const ticketUrl = `${window.location.origin}${window.location.pathname || ''}#/ticket/${reg.ticketId}`;
+      renderTicketQr(qrContainer, reg.ticketId, { width: 200 });
+
       const ticketInfo = document.createElement('p');
       ticketInfo.style.marginTop = '0.5rem';
       ticketInfo.style.fontSize = '0.85rem';
@@ -102,10 +104,6 @@ export function openRegisterModal(event, onSuccess) {
         onSuccess && onSuccess();
       });
       box.appendChild(closeBtn);
-
-      QRCode.toCanvas(qrCanvas, ticketUrl, { width: 200, margin: 2 }, (err) => {
-        if (err) console.error('QR error', err);
-      });
     } catch (err) {
       errorEl.textContent = err.message;
       errorEl.style.display = 'block';
@@ -116,10 +114,6 @@ export function openRegisterModal(event, onSuccess) {
   box.appendChild(form);
   box.appendChild(cancelBtn);
   modalEl.appendChild(box);
-
-  modalEl.addEventListener('click', (e) => {
-    if (e.target === modalEl) closeRegisterModal();
-  });
 }
 
 export function closeRegisterModal() {

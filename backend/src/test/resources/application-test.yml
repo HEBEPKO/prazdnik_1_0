@@ -18,10 +18,10 @@ app:
     allowed-origin: http://localhost:5173
   uploads:
     dir: ./target/test-uploads
+  event:
+    seed-enabled: false
   admin:
     seed-enabled: false
-    event:
-      seed-enabled: false
 
 telegram:
   bot:
