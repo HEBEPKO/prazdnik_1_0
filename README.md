@@ -53,6 +53,15 @@ docker-compose up -d
 
 ### Локальный запуск без Docker
 
+Первый раз — скопируйте конфиги (они не хранятся в git):
+
+```powershell
+copy .env.example .env
+copy backend\src\main\resources\application-local.yml.example backend\src\main\resources\application-local.yml
+```
+
+Заполните `.env` своими значениями (Telegram, JWT, пароль PostgreSQL).
+
 **Backend** (профиль `local`, PostgreSQL на `localhost:5432`, БД `eventdb`):
 
 ```bash
@@ -94,3 +103,7 @@ cd frontend && npm run test:run
 - `feature/*` — задачи
 
 Коммиты: Conventional Commits (`feat:`, `fix:`, `chore:`).
+
+### Безопасность
+
+Если секреты случайно попали в репозиторий — см. [docs/SECURITY.md](docs/SECURITY.md) (ротация JWT, отзыв Telegram-токена в BotFather).

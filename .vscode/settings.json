@@ -1,0 +1,10 @@
+{
+  "yaml.schemas": {
+    ".vscode/schemas/spring-application.schema.json": [
+      "backend/src/main/resources/application.yml",
+      "backend/src/main/resources/application-*.yml",
+      "backend/src/test/resources/application*.yml"
+    ]
+  },
+  "yaml.schemaStore.enable": true
+}

@@ -1,41 +1,107 @@
+# =========================
+# Secrets & credentials
+# =========================
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.jks
+*.keystore
+credentials.json
+secrets/
+**/secrets/
+
+# Local Spring config (may contain DB passwords)
+**/application-local.yml
+!**/application-local.yml.example
+
+# =========================
 # Maven / Java
+# =========================
 target/
-*.log
-*.tmp
-*.out
 *.class
+*.jar
+*.war
+*.ear
 *.iml
 .idea/
 .project
 .settings/
 .classpath
+.factorypath
+*.hprof
+hs_err_pid*
+replay_pid*
 
-# Node / React
+# JaCoCo / Surefire
+*.exec
+jacoco.exec
+
+# =========================
+# Node / Frontend
+# =========================
 node_modules/
 dist/
 build/
 .cache/
 .npm/
 .yarn/
+.pnp.*
 *.tsbuildinfo
 
-# OS files
+# Test coverage
+coverage/
+frontend/coverage/
+.nyc_output/
+
+# =========================
+# Logs
+# =========================
+*.log
+*.log.*
+logs/
+backend/logs/
+
+# =========================
+# Uploads & runtime data
+# =========================
+uploads/
+backend/uploads/*
+!backend/uploads/.gitkeep
+**/uploads/*
+!**/uploads/.gitkeep
+
+# =========================
+# Docker / local overrides
+# =========================
+docker-compose.override.yml
+.pgdata/
+pgdata/
+
+# =========================
+# OS / Editor
+# =========================
 .DS_Store
 Thumbs.db
-
-# Docker / env
-.env
-.env.*
-!.env.example
-docker-compose.override.yml
-
-# Test / build artifacts
-coverage/
-backend/logs/
-logs/
-backend/uploads/
-
-# VSCode / Editor
-.vscode/
+Desktop.ini
 *.swp
+*~
 
+# VS Code — share project settings, ignore personal extensions
+.vscode/*
+!.vscode/settings.json
+!.vscode/schemas/
+!.vscode/schemas/**
+
+# Cursor
+.cursor/
+
+# =========================
+# Temp / misc
+# =========================
+*.tmp
+*.temp
+*.out
+*.bak

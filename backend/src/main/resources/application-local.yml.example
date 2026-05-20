@@ -1,12 +1,12 @@
-# Запуск без Docker с локальным PostgreSQL
-# Использование: mvn spring-boot:run "-Dspring-boot.run.profiles=local"
-# Требуется: установленный и запущенный PostgreSQL, БД eventdb
+# Локальный профиль Spring Boot (не коммитится — см. .gitignore)
+# Скопируйте: copy application-local.yml.example application-local.yml
+# Пароль БД — из .env (SPRING_DATASOURCE_PASSWORD) или переменных окружения
 
 spring:
   datasource:
-    url: jdbc:postgresql://localhost:5432/eventdb
-    username: postgres
-    password: neverko
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/eventdb}
+    username: ${SPRING_DATASOURCE_USERNAME:postgres}
+    password: ${SPRING_DATASOURCE_PASSWORD:}
     driver-class-name: org.postgresql.Driver
   jpa:
     database-platform: org.hibernate.dialect.PostgreSQLDialect

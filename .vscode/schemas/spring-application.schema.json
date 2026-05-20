@@ -1,0 +1,32 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Spring Boot application configuration",
+  "type": "object",
+  "additionalProperties": true,
+  "properties": {
+    "spring": {
+      "type": "object",
+      "additionalProperties": true
+    },
+    "server": {
+      "type": "object",
+      "additionalProperties": true
+    },
+    "management": {
+      "type": "object",
+      "additionalProperties": true
+    },
+    "logging": {
+      "type": "object",
+      "additionalProperties": true
+    },
+    "app": {
+      "type": "object",
+      "additionalProperties": true
+    },
+    "telegram": {
+      "type": "object",
+      "additionalProperties": true
+    }
+  }
+}
